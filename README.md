@@ -56,7 +56,7 @@ Here is the top level of the interactive model viewer IBM Bob generated:
 
 <img src="images/model-1.png" alt="model viewer" width="1300"/>
 
-Click [here](work/emovies/emovies.diagram.html) to open a copy of the generated interactive viewer included within this project.
+Click [here](html/emovies.diagram.html) to open a copy of the generated interactive viewer included within this project.
 
 Note that the model includes:
 
