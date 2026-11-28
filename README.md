@@ -14,8 +14,6 @@ You can download a trial copy of erwin Data Modeler from Quest's web site, thoug
 
 <img src="images/techzone.png" alt="techzone" width="300" style="margin-left: 60px;"/>
 
-- If lineage isn't working in your .data intelligence SaaS environment (not related to this example), use the workaround [here](https://ibm-cloud.slack.com/archives/C039TGS2LG7/p1795770995889619?thread_ts=1795573771.654069&cid=C039TGS2LG7). Hopeully that issue will be resolved soon.
-
 - An IBM Cloud API key 
 
 - The .data intelligence MCP server (optional, as the skills use the API, but always useful to get projects, show lineage, etc...)
