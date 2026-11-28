@@ -1,0 +1,6 @@
+Name,Artifact Type,Category,Description
+eMovies,category,,Business terms from the erwin model EMOVIES 15.2
+Accounting,category,eMovies,erwin subject area Accounting
+Customer,category,eMovies,erwin subject area Customer
+Employee,category,eMovies,erwin subject area Employee
+Movie,category,eMovies,erwin subject area Movie

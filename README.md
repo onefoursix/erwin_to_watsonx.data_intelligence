@@ -56,7 +56,7 @@ Here is the top level of the interactive model viewer IBM Bob generated:
 
 <img src="images/model-1.png" alt="model viewer" width="1300"/>
 
-You can open a copy of the generated interactive viewer by cloning this project to your local machine and opening the file html/eMovies.diagram.html in your browser.
+You can open a copy of the generated interactive viewer by cloning this project to your local machine and opening the file `work-example/emovies/eMovies.diagram.html` in your browser.
 
 Note that the model includes:
 
@@ -73,10 +73,10 @@ Click on any object to see its description, business terms, keys, and classifica
 
 <img src="images/model-2.png" alt="model viewer" width="1300"/>
  
-The model's metadata is in the file [emovies.metadata.json](work/emovies/emovies.metadata.json)
+The model's metadata is in the file [emovies.metadata.json](work-example/emovies/emovies.metadata.json)
 
 The generated SQL for the model is in the file 
-[emovies.postgres.sql](work/emovies/emovies.postgres.sql)
+[emovies.postgres.sql](work-example/emovies/emovies.postgres.sql)
 
 
 

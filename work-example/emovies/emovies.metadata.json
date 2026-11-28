@@ -1,0 +1,3795 @@
+{
+ "format": "erwin-model-export/1",
+ "name": "eMovies",
+ "schema": "emovies",
+ "model_file": "/Users/mark/Documents/My Models/eMovies.erwin",
+ "exported_at": "2026-11-28T02:31:24+00:00",
+ "erwin_model": "EMOVIES 15.2",
+ "sql": {
+  "postgres": "emovies.postgres.sql"
+ },
+ "entities": [
+  {
+   "id": 139,
+   "entity": "EMPLOYEE",
+   "table": "employee",
+   "definition": "EMPLOYEE is a person that works for the VIDEO STORE",
+   "erwin_long_id": "a86a4e8a043adc4abd0ddbfd0bc93a6d",
+   "columns": [
+    {
+     "id": 177,
+     "attribute": "employee number",
+     "column": "employee_number",
+     "datatype": "VARCHAR(20)",
+     "primary_key": true,
+     "foreign_key": false,
+     "definition": "A unique number that identifies the store in which the employee works",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 227,
+     "attribute": "supervisor",
+     "column": "supervisor",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": true,
+     "definition": "A unique number that identifies the employee",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 145,
+     "attribute": "employee first name",
+     "column": "employee_first_name",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Employee’s name",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 146,
+     "attribute": "employee address",
+     "column": "employee_address",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "First line of the employee’s address",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 147,
+     "attribute": "employee phone",
+     "column": "employee_phone",
+     "datatype": "INTEGER",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Employee’s home phone number",
+     "pg_type": "integer"
+    },
+    {
+     "id": 154,
+     "attribute": "employee address 2",
+     "column": "employee_address_2",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Second line street address of the employee",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 173,
+     "attribute": "soc sec number",
+     "column": "soc_sec_number",
+     "datatype": "INTEGER",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Social Security Number",
+     "pg_type": "integer"
+    },
+    {
+     "id": 174,
+     "attribute": "hire date",
+     "column": "hire_date",
+     "datatype": "DATE",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Employee’s date of hire at the video store",
+     "pg_type": "date"
+    },
+    {
+     "id": 175,
+     "attribute": "salary",
+     "column": "salary",
+     "datatype": "INTEGER",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Annual salary paid to the employee",
+     "pg_type": "integer"
+    },
+    {
+     "id": 176,
+     "attribute": "email",
+     "column": "email",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "email",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 223,
+     "attribute": "store number",
+     "column": "store_number",
+     "datatype": "INTEGER",
+     "primary_key": false,
+     "foreign_key": true,
+     "definition": "A unique identifier of the video store",
+     "pg_type": "integer"
+    }
+   ],
+   "keys": [
+    {
+     "type": "PK",
+     "relationship_id": null,
+     "attribute_ids": [
+      177
+     ],
+     "columns": [
+      "employee_number"
+     ]
+    },
+    {
+     "type": "AK1",
+     "relationship_id": null,
+     "attribute_ids": [
+      173,
+      147
+     ],
+     "columns": [
+      "soc_sec_number",
+      "employee_phone"
+     ]
+    },
+    {
+     "type": "IE1",
+     "relationship_id": null,
+     "attribute_ids": [
+      145
+     ],
+     "columns": [
+      "employee_first_name"
+     ]
+    },
+    {
+     "type": "IF1",
+     "relationship_id": 221,
+     "attribute_ids": [
+      223
+     ],
+     "columns": [
+      "store_number"
+     ]
+    },
+    {
+     "type": "IF2",
+     "relationship_id": 225,
+     "attribute_ids": [
+      227
+     ],
+     "columns": [
+      "supervisor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 141,
+   "entity": "MOVIE",
+   "table": "movie",
+   "definition": "A MOVIE is any video that can be rented” for the entity “MOVIE",
+   "erwin_long_id": "75b6f9d8150ebf409f059895c2fc60e4",
+   "columns": [
+    {
+     "id": 183,
+     "attribute": "movie number",
+     "column": "movie_number",
+     "datatype": "INTEGER",
+     "primary_key": true,
+     "foreign_key": false,
+     "definition": "A unique number that identifies a movie",
+     "pg_type": "integer"
+    },
+    {
+     "id": 156,
+     "attribute": "movie title",
+     "column": "movie_title",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 157,
+     "attribute": "movie director",
+     "column": "movie_director",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Last name of the movie’s director",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 179,
+     "attribute": "description",
+     "column": "description",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "A brief description of the movie’s plot or story line",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 180,
+     "attribute": "star 1 name",
+     "column": "star_1_name",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Last name of the leading star of the movie",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 181,
+     "attribute": "rating",
+     "column": "rating",
+     "datatype": "varchar",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Rating associated with the movie",
+     "pg_type": "varchar"
+    },
+    {
+     "id": 182,
+     "attribute": "star 2 name",
+     "column": "star_2_name",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Last name of the second leading star of the movie",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 185,
+     "attribute": "genre",
+     "column": "genre",
+     "datatype": "varchar(2)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "The genre associated with the movie",
+     "pg_type": "varchar(2)"
+    },
+    {
+     "id": 186,
+     "attribute": "rental rate",
+     "column": "rental_rate",
+     "datatype": "numeric",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Amount charged for the rental of a movie",
+     "pg_type": "numeric"
+    },
+    {
+     "id": 187,
+     "attribute": "movie url",
+     "column": "movie_url",
+     "datatype": "varchar",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "The location on the internet where the movie clip is stored",
+     "pg_type": "varchar"
+    },
+    {
+     "id": 188,
+     "attribute": "movie clip",
+     "column": "movie_clip",
+     "datatype": "LARGE BINARY",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Stored Movie clip",
+     "pg_type": "bytea"
+    }
+   ],
+   "keys": [
+    {
+     "type": "PK",
+     "relationship_id": null,
+     "attribute_ids": [
+      183
+     ],
+     "columns": [
+      "movie_number"
+     ]
+    },
+    {
+     "type": "AK1",
+     "relationship_id": null,
+     "attribute_ids": [
+      156
+     ],
+     "columns": [
+      "movie_title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 143,
+   "entity": "STORE",
+   "table": "store",
+   "definition": "A STORE is one of the MOVIE STORES where a customer can rent a movie",
+   "erwin_long_id": "99014b9f1b22024da824cec26968a7b7",
+   "columns": [
+    {
+     "id": 189,
+     "attribute": "store number",
+     "column": "store_number",
+     "datatype": "INTEGER",
+     "primary_key": true,
+     "foreign_key": false,
+     "definition": "A unique identifier of the video store",
+     "pg_type": "integer"
+    },
+    {
+     "id": 148,
+     "attribute": "store manager",
+     "column": "store_manager",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "The employee who manages the video store",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 149,
+     "attribute": "store address",
+     "column": "store_address",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "The first line of the street address of the store",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 150,
+     "attribute": "store phone",
+     "column": "store_phone",
+     "datatype": "INTEGER",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "The store’s phone number",
+     "pg_type": "integer"
+    },
+    {
+     "id": 151,
+     "attribute": "store city",
+     "column": "store_city",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "The city associated with the store’s address",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 152,
+     "attribute": "store state",
+     "column": "store_state",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "The state associated with the store’s address",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 153,
+     "attribute": "store zip code",
+     "column": "store_zip_code",
+     "datatype": "Integer",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "The zip code associated with the store’s address",
+     "pg_type": "integer"
+    },
+    {
+     "id": 155,
+     "attribute": "store address 2",
+     "column": "store_address_2",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "The first line of the street address of the store",
+     "pg_type": "varchar(20)"
+    }
+   ],
+   "keys": [
+    {
+     "type": "PK",
+     "relationship_id": null,
+     "attribute_ids": [
+      189
+     ],
+     "columns": [
+      "store_number"
+     ]
+    },
+    {
+     "type": "IE1",
+     "relationship_id": null,
+     "attribute_ids": [
+      148
+     ],
+     "columns": [
+      "store_manager"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 158,
+   "entity": "MOVIE RENTAL RECORD",
+   "table": "movie_rental_record",
+   "definition": "A MOVIE RENTAL RECORD is a record that  is kept on every MOVIE in the STORE  on who and when a MOVIE is rented",
+   "erwin_long_id": "be0486421f00c1438152142cf23f6b08",
+   "columns": [
+    {
+     "id": 167,
+     "attribute": "rental record date",
+     "column": "rental_record_date",
+     "datatype": "DATE",
+     "primary_key": true,
+     "foreign_key": false,
+     "definition": "The date on which the rental transaction  is recorded",
+     "pg_type": "date"
+    },
+    {
+     "id": 210,
+     "attribute": "movie copy number",
+     "column": "movie_copy_number",
+     "datatype": "INTEGER",
+     "primary_key": true,
+     "foreign_key": true,
+     "definition": "A unique number  identifying the movie copy",
+     "pg_type": "integer"
+    },
+    {
+     "id": 218,
+     "attribute": "movie number",
+     "column": "movie_number",
+     "datatype": "INTEGER",
+     "primary_key": true,
+     "foreign_key": true,
+     "definition": "A unique number that identifies a movie",
+     "pg_type": "integer"
+    },
+    {
+     "id": 202,
+     "attribute": "soc sec number",
+     "column": "soc_sec_number",
+     "datatype": "INTEGER",
+     "primary_key": true,
+     "foreign_key": true,
+     "definition": "Social Security Number",
+     "pg_type": "integer"
+    },
+    {
+     "id": 204,
+     "attribute": "employee phone",
+     "column": "employee_phone",
+     "datatype": "INTEGER",
+     "primary_key": true,
+     "foreign_key": true,
+     "definition": "Employee’s home phone number",
+     "pg_type": "integer"
+    },
+    {
+     "id": 259,
+     "attribute": "customer number",
+     "column": "customer_number",
+     "datatype": "INTEGER",
+     "primary_key": true,
+     "foreign_key": true,
+     "definition": "A unique number associated with Customer",
+     "pg_type": "integer"
+    },
+    {
+     "id": 162,
+     "attribute": "rental date",
+     "column": "rental_date",
+     "datatype": "DATE",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "The date on which the movie was rented",
+     "pg_type": "date"
+    },
+    {
+     "id": 163,
+     "attribute": "due date",
+     "column": "due_date",
+     "datatype": "DATE",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "The date on which the  movie is due back to the store",
+     "pg_type": "date"
+    },
+    {
+     "id": 164,
+     "attribute": "rental status",
+     "column": "rental_status",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Rental status of the movie copy",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 165,
+     "attribute": "overdue charge",
+     "column": "overdue_charge",
+     "datatype": "INTEGER",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "The amount owed for an overdue movie rental",
+     "pg_type": "integer"
+    },
+    {
+     "id": 166,
+     "attribute": "rental rate",
+     "column": "rental_rate",
+     "datatype": "INTEGER",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Amount charged for the rental of a movie",
+     "pg_type": "integer"
+    },
+    {
+     "id": 367,
+     "attribute": "payment transaction number",
+     "column": "payment_transaction_number",
+     "datatype": "INTEGER",
+     "primary_key": false,
+     "foreign_key": true,
+     "definition": "A unique number associated with the payment",
+     "pg_type": "integer"
+    }
+   ],
+   "keys": [
+    {
+     "type": "PK",
+     "relationship_id": null,
+     "attribute_ids": [
+      273,
+      167,
+      210,
+      218,
+      202,
+      204,
+      259
+     ],
+     "columns": [
+      "customer_number",
+      "rental_record_date",
+      "movie_copy_number",
+      "movie_number",
+      "soc_sec_number",
+      "employee_phone"
+     ]
+    },
+    {
+     "type": "IF5",
+     "relationship_id": 200,
+     "attribute_ids": [
+      202,
+      204
+     ],
+     "columns": [
+      "soc_sec_number",
+      "employee_phone"
+     ]
+    },
+    {
+     "type": "IF4",
+     "relationship_id": 208,
+     "attribute_ids": [
+      210,
+      218
+     ],
+     "columns": [
+      "movie_copy_number",
+      "movie_number"
+     ]
+    },
+    {
+     "type": "IF6",
+     "relationship_id": 257,
+     "attribute_ids": [
+      259
+     ],
+     "columns": [
+      "customer_number"
+     ]
+    },
+    {
+     "type": "IF7",
+     "relationship_id": 271,
+     "attribute_ids": [
+      273
+     ],
+     "columns": [
+      "customer_number"
+     ]
+    },
+    {
+     "type": "IF9",
+     "relationship_id": 365,
+     "attribute_ids": [
+      367
+     ],
+     "columns": [
+      "payment_transaction_number"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 160,
+   "entity": "MOVIE COPY",
+   "table": "movie_copy",
+   "definition": "A MOVIE COPY is a single copy of a MOVIE",
+   "erwin_long_id": "55baf55371ff3f4fa9335ee7addb5601",
+   "columns": [
+    {
+     "id": 171,
+     "attribute": "movie copy number",
+     "column": "movie_copy_number",
+     "datatype": "INTEGER",
+     "primary_key": true,
+     "foreign_key": false,
+     "definition": "A unique number  identifying the movie copy",
+     "pg_type": "integer"
+    },
+    {
+     "id": 215,
+     "attribute": "movie number",
+     "column": "movie_number",
+     "datatype": "INTEGER",
+     "primary_key": true,
+     "foreign_key": true,
+     "definition": "A unique number that identifies a movie",
+     "pg_type": "integer"
+    },
+    {
+     "id": 169,
+     "attribute": "general condition",
+     "column": "general_condition",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "code identifying the general condition of the copy of the movie",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 170,
+     "attribute": "movie format",
+     "column": "movie_format",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Defines the format of the movie copy (i.e VHS, DVD)",
+     "pg_type": "varchar(20)"
+    }
+   ],
+   "keys": [
+    {
+     "type": "PK",
+     "relationship_id": null,
+     "attribute_ids": [
+      171,
+      215
+     ],
+     "columns": [
+      "movie_copy_number",
+      "movie_number"
+     ]
+    },
+    {
+     "type": "IF1",
+     "relationship_id": 213,
+     "attribute_ids": [
+      215
+     ],
+     "columns": [
+      "movie_number"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 242,
+   "entity": "CUSTOMER",
+   "table": "customer",
+   "definition": "A CUSTOMER is a person or organization who has rented a movie within the past year.",
+   "erwin_long_id": "a43ffaba26083a48b541f3a73458577b",
+   "columns": [
+    {
+     "id": 244,
+     "attribute": "customer number",
+     "column": "customer_number",
+     "datatype": "INTEGER",
+     "primary_key": true,
+     "foreign_key": false,
+     "definition": "A unique number associated with Customer",
+     "pg_type": "integer"
+    },
+    {
+     "id": 246,
+     "attribute": "customer address",
+     "column": "customer_address",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Street address of the customer",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 247,
+     "attribute": "customer city",
+     "column": "customer_city",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "City associated with Customer’s address",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 248,
+     "attribute": "customer first name",
+     "column": "customer_first_name",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "First name of a Customer",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 249,
+     "attribute": "customer last name",
+     "column": "customer_last_name",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Last name of a Customer",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 250,
+     "attribute": "customer state",
+     "column": "customer_state",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "The two-character state abbreviation associated with customer’s address",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 251,
+     "attribute": "customer zip code",
+     "column": "customer_zip_code",
+     "datatype": "Integer",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "zip-code associated with Customer’s address",
+     "pg_type": "integer"
+    },
+    {
+     "id": 252,
+     "attribute": "email",
+     "column": "email",
+     "datatype": "varchar",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "The email address associated with a customer",
+     "pg_type": "varchar"
+    }
+   ],
+   "keys": [
+    {
+     "type": "PK",
+     "relationship_id": null,
+     "attribute_ids": [
+      244
+     ],
+     "columns": [
+      "customer_number"
+     ]
+    },
+    {
+     "type": "AK1",
+     "relationship_id": null,
+     "attribute_ids": [
+      246
+     ],
+     "columns": [
+      "customer_address"
+     ]
+    },
+    {
+     "type": "IE1",
+     "relationship_id": null,
+     "attribute_ids": [
+      249
+     ],
+     "columns": [
+      "customer_last_name"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 262,
+   "entity": "CUSTOMER CREDIT",
+   "table": "customer_credit",
+   "definition": "CUSTOMER CREDIT is the status of available credit for a CUSTOMER",
+   "erwin_long_id": "774ccf773747314baa701a00ef17c52a",
+   "columns": [
+    {
+     "id": 264,
+     "attribute": "customer number",
+     "column": "customer_number",
+     "datatype": "INTEGER",
+     "primary_key": true,
+     "foreign_key": false,
+     "definition": "A unique number associated with Customer",
+     "pg_type": "integer"
+    },
+    {
+     "id": 266,
+     "attribute": "credit card",
+     "column": "credit_card",
+     "datatype": "INTEGER",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "A credit card number associated with Customer",
+     "pg_type": "integer"
+    },
+    {
+     "id": 267,
+     "attribute": "credit card exp",
+     "column": "credit_card_exp",
+     "datatype": "INTEGER",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Expiration date on the customer’s credit card",
+     "pg_type": "integer"
+    },
+    {
+     "id": 268,
+     "attribute": "status code",
+     "column": "status_code",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Payment status associated with a Customer",
+     "pg_type": "varchar(20)"
+    }
+   ],
+   "keys": [
+    {
+     "type": "PK",
+     "relationship_id": null,
+     "attribute_ids": [
+      264
+     ],
+     "columns": [
+      "customer_number"
+     ]
+    },
+    {
+     "type": "AK1",
+     "relationship_id": null,
+     "attribute_ids": [],
+     "columns": []
+    },
+    {
+     "type": "IE1",
+     "relationship_id": null,
+     "attribute_ids": [],
+     "columns": []
+    }
+   ]
+  },
+  {
+   "id": 326,
+   "entity": "MOVIE_STORE",
+   "table": "movie_store",
+   "definition": "",
+   "erwin_long_id": "fdc170a7b1275549a9f5ef3f4c917fb8",
+   "columns": [
+    {
+     "id": 330,
+     "attribute": "movie number",
+     "column": "movie_number",
+     "datatype": "INTEGER",
+     "primary_key": true,
+     "foreign_key": true,
+     "definition": "A unique number that identifies a movie",
+     "pg_type": "integer"
+    },
+    {
+     "id": 335,
+     "attribute": "store number",
+     "column": "store_number",
+     "datatype": "INTEGER",
+     "primary_key": true,
+     "foreign_key": true,
+     "definition": "A unique identifier of the video store",
+     "pg_type": "integer"
+    }
+   ],
+   "keys": [
+    {
+     "type": "PK",
+     "relationship_id": null,
+     "attribute_ids": [
+      330,
+      335
+     ],
+     "columns": [
+      "movie_number",
+      "store_number"
+     ]
+    },
+    {
+     "type": "IF1",
+     "relationship_id": 328,
+     "attribute_ids": [
+      330
+     ],
+     "columns": [
+      "movie_number"
+     ]
+    },
+    {
+     "type": "IF2",
+     "relationship_id": 333,
+     "attribute_ids": [
+      335
+     ],
+     "columns": [
+      "store_number"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 338,
+   "entity": "PAYMENT",
+   "table": "payment",
+   "definition": "A PAYMENT is received when a customer rents a movie",
+   "erwin_long_id": "9fbb2784678d43469730bd995afbf9a1",
+   "columns": [
+    {
+     "id": 340,
+     "attribute": "payment transaction number",
+     "column": "payment_transaction_number",
+     "datatype": "INTEGER",
+     "primary_key": true,
+     "foreign_key": false,
+     "definition": "A unique number associated with the payment",
+     "pg_type": "integer"
+    },
+    {
+     "id": 342,
+     "attribute": "payment type",
+     "column": "payment_type",
+     "datatype": "char(18)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "check, credit card, e-payment.",
+     "pg_type": "char(18)"
+    },
+    {
+     "id": 363,
+     "attribute": "customer number",
+     "column": "customer_number",
+     "datatype": "INTEGER",
+     "primary_key": false,
+     "foreign_key": true,
+     "definition": "A unique number associated with a customer",
+     "pg_type": "integer"
+    },
+    {
+     "id": 359,
+     "attribute": "Customer No",
+     "column": "customer_no",
+     "datatype": "INTEGER",
+     "primary_key": false,
+     "foreign_key": true,
+     "definition": "A unique number associated with a customer",
+     "pg_type": "integer"
+    },
+    {
+     "id": 343,
+     "attribute": "payment amount",
+     "column": "payment_amount",
+     "datatype": "numeric",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "The amount paid to rent the movie",
+     "pg_type": "numeric"
+    },
+    {
+     "id": 344,
+     "attribute": "payment date",
+     "column": "payment_date",
+     "datatype": "DATE",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "The date on which the movie was rented",
+     "pg_type": "date"
+    },
+    {
+     "id": 345,
+     "attribute": "payment status",
+     "column": "payment_status",
+     "datatype": "varchar(1)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "The status of the payment",
+     "pg_type": "varchar(1)"
+    },
+    {
+     "id": 355,
+     "attribute": "employee number",
+     "column": "employee_number",
+     "datatype": "VARCHAR(20)",
+     "primary_key": false,
+     "foreign_key": true,
+     "definition": "A unique number that identifies the employee",
+     "pg_type": "varchar(20)"
+    },
+    {
+     "id": 346,
+     "attribute": "check bank number",
+     "column": "check_bank_number",
+     "datatype": "INTEGER",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "The bank number associated with the check issued for payment",
+     "pg_type": "integer"
+    },
+    {
+     "id": 347,
+     "attribute": "check number",
+     "column": "check_number",
+     "datatype": "INTEGER",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "",
+     "pg_type": "integer"
+    },
+    {
+     "id": 348,
+     "attribute": "epay vendor number",
+     "column": "epay_vendor_number",
+     "datatype": "INTEGER",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Defines the vendor associated with the customer’s electronic payment",
+     "pg_type": "integer"
+    },
+    {
+     "id": 349,
+     "attribute": "epay account number",
+     "column": "epay_account_number",
+     "datatype": "INTEGER",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Defines the customer account associated with the  electronic payment",
+     "pg_type": "integer"
+    },
+    {
+     "id": 350,
+     "attribute": "credit card number",
+     "column": "credit_card_number",
+     "datatype": "char(18)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "The number of the customer credit card",
+     "pg_type": "char(18)"
+    },
+    {
+     "id": 351,
+     "attribute": "credit card exp",
+     "column": "credit_card_exp",
+     "datatype": "datetime",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "Expiration date on the customer’s credit card",
+     "pg_type": "timestamp"
+    },
+    {
+     "id": 352,
+     "attribute": "credit card type",
+     "column": "credit_card_type",
+     "datatype": "char(18)",
+     "primary_key": false,
+     "foreign_key": false,
+     "definition": "",
+     "pg_type": "char(18)"
+    }
+   ],
+   "keys": [
+    {
+     "type": "PK",
+     "relationship_id": null,
+     "attribute_ids": [
+      340
+     ],
+     "columns": [
+      "payment_transaction_number"
+     ]
+    },
+    {
+     "type": "IF4",
+     "relationship_id": 353,
+     "attribute_ids": [
+      355
+     ],
+     "columns": [
+      "employee_number"
+     ]
+    },
+    {
+     "type": "IF5",
+     "relationship_id": 357,
+     "attribute_ids": [
+      359
+     ],
+     "columns": [
+      "customer_no"
+     ]
+    },
+    {
+     "type": "IF6",
+     "relationship_id": 361,
+     "attribute_ids": [
+      363
+     ],
+     "columns": [
+      "customer_number"
+     ]
+    }
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "id": 200,
+   "name": "R/9",
+   "parent": "employee",
+   "child": "movie_rental_record",
+   "phrase": "completes",
+   "inverse_phrase": "is completed by",
+   "definition": "",
+   "child_columns": [
+    "soc_sec_number",
+    "employee_phone"
+   ],
+   "parent_columns": [
+    "soc_sec_number",
+    "employee_phone"
+   ]
+  },
+  {
+   "id": 208,
+   "name": "R/10",
+   "parent": "movie_copy",
+   "child": "movie_rental_record",
+   "phrase": "is rented under",
+   "inverse_phrase": "records rental of a",
+   "definition": "",
+   "child_columns": [
+    "movie_copy_number",
+    "movie_number"
+   ],
+   "parent_columns": [
+    "movie_copy_number",
+    "movie_number"
+   ]
+  },
+  {
+   "id": 213,
+   "name": "R/11",
+   "parent": "movie",
+   "child": "movie_copy",
+   "phrase": "is rented as",
+   "inverse_phrase": "is a copy of a",
+   "definition": "",
+   "child_columns": [
+    "movie_number"
+   ],
+   "parent_columns": [
+    "movie_number"
+   ]
+  },
+  {
+   "id": 221,
+   "name": "R/12",
+   "parent": "store",
+   "child": "employee",
+   "phrase": "employs is",
+   "inverse_phrase": "is employed by",
+   "definition": "",
+   "child_columns": [
+    "store_number"
+   ],
+   "parent_columns": [
+    "store_number"
+   ]
+  },
+  {
+   "id": 225,
+   "name": "R/14",
+   "parent": "employee",
+   "child": "employee",
+   "phrase": "reports to",
+   "inverse_phrase": "supervises",
+   "definition": "",
+   "child_columns": [
+    "supervisor"
+   ],
+   "parent_columns": [
+    "employee_number"
+   ]
+  },
+  {
+   "id": 257,
+   "name": "R/5_1",
+   "parent": "customer",
+   "child": "movie_rental_record",
+   "phrase": "rents under",
+   "inverse_phrase": "identifies_1",
+   "definition": "",
+   "child_columns": [
+    "customer_number"
+   ],
+   "parent_columns": [
+    "customer_number"
+   ]
+  },
+  {
+   "id": 271,
+   "name": "R/5_2",
+   "parent": "customer_credit",
+   "child": "movie_rental_record",
+   "phrase": "rents under",
+   "inverse_phrase": "identifies_2",
+   "definition": "",
+   "child_columns": [
+    "customer_number"
+   ],
+   "parent_columns": [
+    "customer_number"
+   ]
+  },
+  {
+   "id": 328,
+   "name": "rents",
+   "parent": "movie",
+   "child": "movie_store",
+   "phrase": "rents",
+   "inverse_phrase": "",
+   "definition": "",
+   "child_columns": [
+    "movie_number"
+   ],
+   "parent_columns": [
+    "movie_number"
+   ]
+  },
+  {
+   "id": 333,
+   "name": "is in",
+   "parent": "store",
+   "child": "movie_store",
+   "phrase": "is in",
+   "inverse_phrase": "",
+   "definition": "",
+   "child_columns": [
+    "store_number"
+   ],
+   "parent_columns": [
+    "store_number"
+   ]
+  },
+  {
+   "id": 353,
+   "name": "R/8",
+   "parent": "employee",
+   "child": "payment",
+   "phrase": "receives",
+   "inverse_phrase": "is received by",
+   "definition": "",
+   "child_columns": [
+    "employee_number"
+   ],
+   "parent_columns": [
+    "employee_number"
+   ]
+  },
+  {
+   "id": 357,
+   "name": "R/7_1",
+   "parent": "customer",
+   "child": "payment",
+   "phrase": "makes",
+   "inverse_phrase": "is made by",
+   "definition": "",
+   "child_columns": [
+    "customer_no"
+   ],
+   "parent_columns": [
+    "customer_number"
+   ]
+  },
+  {
+   "id": 361,
+   "name": "R/7_2",
+   "parent": "customer_credit",
+   "child": "payment",
+   "phrase": "makes",
+   "inverse_phrase": "is made by",
+   "definition": "",
+   "child_columns": [
+    "customer_number"
+   ],
+   "parent_columns": [
+    "customer_number"
+   ]
+  },
+  {
+   "id": 365,
+   "name": "R/6",
+   "parent": "payment",
+   "child": "movie_rental_record",
+   "phrase": "is made on",
+   "inverse_phrase": "requires",
+   "definition": "",
+   "child_columns": [
+    "payment_transaction_number"
+   ],
+   "parent_columns": [
+    "payment_transaction_number"
+   ]
+  }
+ ],
+ "views": [
+  {
+   "id": 276,
+   "view": "CUSTOMER_INVOICE",
+   "name": "customer_invoice",
+   "definition": "",
+   "sources": [
+    {
+     "entity_id": 262,
+     "table": "customer_credit",
+     "alias": "cc"
+    },
+    {
+     "entity_id": 158,
+     "table": "movie_rental_record",
+     "alias": "mrr"
+    },
+    {
+     "entity_id": 141,
+     "table": "movie",
+     "alias": "m"
+    },
+    {
+     "entity_id": 242,
+     "table": "customer",
+     "alias": "c"
+    }
+   ],
+   "joins": [
+    {
+     "source": {
+      "entity_id": 158,
+      "table": "movie_rental_record",
+      "alias": "mrr"
+     },
+     "on": [
+      [
+       "cc",
+       "customer_number",
+       "mrr",
+       "customer_number"
+      ]
+     ]
+    },
+    {
+     "source": {
+      "entity_id": 141,
+      "table": "movie",
+      "alias": "m"
+     },
+     "on": [
+      [
+       "mrr",
+       "movie_number",
+       "m",
+       "movie_number"
+      ]
+     ]
+    },
+    {
+     "source": {
+      "entity_id": 242,
+      "table": "customer",
+      "alias": "c"
+     },
+     "on": [
+      [
+       "mrr",
+       "customer_number",
+       "c",
+       "customer_number"
+      ]
+     ]
+    }
+   ],
+   "columns": [
+    {
+     "column": "credit_card",
+     "sql": "cc.\"credit_card\"",
+     "definition": "A credit card number associated with Customer"
+    },
+    {
+     "column": "credit_card_exp",
+     "sql": "cc.\"credit_card_exp\"",
+     "definition": "Expiration date on the customer’s credit card"
+    },
+    {
+     "column": "status_code",
+     "sql": "cc.\"status_code\"",
+     "definition": "Payment status associated with a Customer"
+    },
+    {
+     "column": "customer_number",
+     "sql": "c.\"customer_number\"",
+     "definition": "A unique number associated with Customer"
+    },
+    {
+     "column": "customer_address",
+     "sql": "c.\"customer_address\"",
+     "definition": "Street address of the customer"
+    },
+    {
+     "column": "email",
+     "sql": "c.\"email\"",
+     "definition": "The email address associated with a customer"
+    },
+    {
+     "column": "customer_city",
+     "sql": "c.\"customer_city\"",
+     "definition": "City associated with Customer’s address"
+    },
+    {
+     "column": "customer_first_name",
+     "sql": "c.\"customer_first_name\"",
+     "definition": "First name of a Customer"
+    },
+    {
+     "column": "customer_last_name",
+     "sql": "c.\"customer_last_name\"",
+     "definition": "Last name of a Customer"
+    },
+    {
+     "column": "customer_state",
+     "sql": "c.\"customer_state\"",
+     "definition": "The two-character state abbreviation associated with customer’s address"
+    },
+    {
+     "column": "customer_zip_code",
+     "sql": "c.\"customer_zip_code\"",
+     "definition": "zip-code associated with Customer’s address"
+    },
+    {
+     "column": "rental_record_date",
+     "sql": "mrr.\"rental_record_date\"",
+     "definition": "The date on which the rental transaction  is recorded"
+    },
+    {
+     "column": "movie_copy_number",
+     "sql": "mrr.\"movie_copy_number\"",
+     "definition": "A unique number  identifying the movie copy"
+    },
+    {
+     "column": "movie_number",
+     "sql": "mrr.\"movie_number\"",
+     "definition": "A unique number that identifies a movie"
+    },
+    {
+     "column": "rental_date",
+     "sql": "mrr.\"rental_date\"",
+     "definition": "The date on which the movie was rented"
+    },
+    {
+     "column": "due_date",
+     "sql": "mrr.\"due_date\"",
+     "definition": "The date on which the  movie is due back to the store"
+    },
+    {
+     "column": "rental_status",
+     "sql": "mrr.\"rental_status\"",
+     "definition": "Rental status of the movie copy"
+    },
+    {
+     "column": "overdue_charge",
+     "sql": "mrr.\"overdue_charge\"",
+     "definition": "The amount owed for an overdue movie rental"
+    },
+    {
+     "column": "rental_rate",
+     "sql": "mrr.\"rental_rate\"",
+     "definition": "Amount charged for the rental of a movie"
+    },
+    {
+     "column": "movie_title",
+     "sql": "m.\"movie_title\"",
+     "definition": ""
+    },
+    {
+     "column": "overdue_charge_rate",
+     "sql": "mrr.\"rental_rate\" * 1.5",
+     "definition": "Derived: rental_rate * 1.5"
+    }
+   ],
+   "user_sql": "",
+   "notes": []
+  },
+  {
+   "id": 277,
+   "view": "OVERDUE_NOTICE",
+   "name": "overdue_notice",
+   "definition": "",
+   "sources": [
+    {
+     "entity_id": 262,
+     "table": "customer_credit",
+     "alias": "cc"
+    },
+    {
+     "entity_id": 158,
+     "table": "movie_rental_record",
+     "alias": "mrr"
+    },
+    {
+     "entity_id": 242,
+     "table": "customer",
+     "alias": "c"
+    }
+   ],
+   "joins": [
+    {
+     "source": {
+      "entity_id": 158,
+      "table": "movie_rental_record",
+      "alias": "mrr"
+     },
+     "on": [
+      [
+       "cc",
+       "customer_number",
+       "mrr",
+       "customer_number"
+      ]
+     ]
+    },
+    {
+     "source": {
+      "entity_id": 242,
+      "table": "customer",
+      "alias": "c"
+     },
+     "on": [
+      [
+       "mrr",
+       "customer_number",
+       "c",
+       "customer_number"
+      ]
+     ]
+    }
+   ],
+   "columns": [
+    {
+     "column": "credit_card",
+     "sql": "cc.\"credit_card\"",
+     "definition": "A credit card number associated with Customer"
+    },
+    {
+     "column": "credit_card_exp",
+     "sql": "cc.\"credit_card_exp\"",
+     "definition": "Expiration date on the customer’s credit card"
+    },
+    {
+     "column": "status_code",
+     "sql": "cc.\"status_code\"",
+     "definition": "Payment status associated with a Customer"
+    },
+    {
+     "column": "overdue_charge_rate",
+     "sql": "mrr.\"rental_rate\" * 1.5",
+     "definition": "Derived: rental_rate * 1.5"
+    },
+    {
+     "column": "customer_number",
+     "sql": "c.\"customer_number\"",
+     "definition": "A unique number associated with Customer"
+    },
+    {
+     "column": "customer_address",
+     "sql": "c.\"customer_address\"",
+     "definition": "Street address of the customer"
+    },
+    {
+     "column": "email",
+     "sql": "c.\"email\"",
+     "definition": "The email address associated with a customer"
+    },
+    {
+     "column": "customer_city",
+     "sql": "c.\"customer_city\"",
+     "definition": "City associated with Customer’s address"
+    },
+    {
+     "column": "customer_first_name",
+     "sql": "c.\"customer_first_name\"",
+     "definition": "First name of a Customer"
+    },
+    {
+     "column": "customer_last_name",
+     "sql": "c.\"customer_last_name\"",
+     "definition": "Last name of a Customer"
+    },
+    {
+     "column": "customer_state",
+     "sql": "c.\"customer_state\"",
+     "definition": "The two-character state abbreviation associated with customer’s address"
+    },
+    {
+     "column": "customer_zip_code",
+     "sql": "c.\"customer_zip_code\"",
+     "definition": "zip-code associated with Customer’s address"
+    },
+    {
+     "column": "rental_record_date",
+     "sql": "mrr.\"rental_record_date\"",
+     "definition": "The date on which the rental transaction  is recorded"
+    },
+    {
+     "column": "movie_copy_number",
+     "sql": "mrr.\"movie_copy_number\"",
+     "definition": "A unique number  identifying the movie copy"
+    },
+    {
+     "column": "movie_number",
+     "sql": "mrr.\"movie_number\"",
+     "definition": "A unique number that identifies a movie"
+    },
+    {
+     "column": "rental_date",
+     "sql": "mrr.\"rental_date\"",
+     "definition": "The date on which the movie was rented"
+    },
+    {
+     "column": "due_date",
+     "sql": "mrr.\"due_date\"",
+     "definition": "The date on which the  movie is due back to the store"
+    },
+    {
+     "column": "rental_status",
+     "sql": "mrr.\"rental_status\"",
+     "definition": "Rental status of the movie copy"
+    },
+    {
+     "column": "overdue_charge",
+     "sql": "mrr.\"overdue_charge\"",
+     "definition": "The amount owed for an overdue movie rental"
+    },
+    {
+     "column": "rental_rate",
+     "sql": "mrr.\"rental_rate\"",
+     "definition": "Amount charged for the rental of a movie"
+    }
+   ],
+   "user_sql": "",
+   "notes": []
+  }
+ ],
+ "domains": [
+  {
+   "id": 31,
+   "name": "<root>",
+   "parent_id": null,
+   "datatype": "CHAR(18)"
+  },
+  {
+   "id": 32,
+   "name": "<default>",
+   "parent_id": 31,
+   "datatype": "char(18)"
+  },
+  {
+   "id": 33,
+   "name": "String",
+   "parent_id": 32,
+   "datatype": "char(18)"
+  },
+  {
+   "id": 34,
+   "name": "Number",
+   "parent_id": 32,
+   "datatype": "char(18)"
+  },
+  {
+   "id": 35,
+   "name": "Datetime",
+   "parent_id": 32,
+   "datatype": "char(18)"
+  },
+  {
+   "id": 36,
+   "name": "Blob",
+   "parent_id": 32,
+   "datatype": "char(18)"
+  },
+  {
+   "id": 126,
+   "name": "standard string",
+   "parent_id": 33,
+   "datatype": "char(18)"
+  },
+  {
+   "id": 127,
+   "name": "standard number",
+   "parent_id": 34,
+   "datatype": "char(18)"
+  },
+  {
+   "id": 128,
+   "name": "first name",
+   "parent_id": 126,
+   "datatype": "char(18)"
+  },
+  {
+   "id": 129,
+   "name": "last name",
+   "parent_id": 126,
+   "datatype": "char(18)"
+  },
+  {
+   "id": 130,
+   "name": "address",
+   "parent_id": 126,
+   "datatype": "char(18)"
+  },
+  {
+   "id": 131,
+   "name": "director",
+   "parent_id": 126,
+   "datatype": "char(18)"
+  },
+  {
+   "id": 132,
+   "name": "city",
+   "parent_id": 126,
+   "datatype": "char(18)"
+  },
+  {
+   "id": 133,
+   "name": "manager",
+   "parent_id": 126,
+   "datatype": "char(18)"
+  },
+  {
+   "id": 134,
+   "name": "state",
+   "parent_id": 126,
+   "datatype": "char(18)"
+  },
+  {
+   "id": 135,
+   "name": "title",
+   "parent_id": 126,
+   "datatype": "char(18)"
+  },
+  {
+   "id": 136,
+   "name": "zip code",
+   "parent_id": 126,
+   "datatype": "char(18)"
+  },
+  {
+   "id": 137,
+   "name": "phone",
+   "parent_id": 127,
+   "datatype": "char(18)"
+  },
+  {
+   "id": 138,
+   "name": "address 2",
+   "parent_id": 126,
+   "datatype": "char(18)"
+  }
+ ],
+ "glossary": {
+  "root_category": "eMovies",
+  "rows": [
+   {
+    "Name": "eMovies",
+    "Artifact Type": "category",
+    "Category": "",
+    "Description": "Business terms from the erwin model EMOVIES 15.2",
+    "Abbreviations": "",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Accounting",
+    "Artifact Type": "category",
+    "Category": "eMovies",
+    "Description": "erwin subject area Accounting",
+    "Abbreviations": "",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Customer",
+    "Artifact Type": "category",
+    "Category": "eMovies",
+    "Description": "erwin subject area Customer",
+    "Abbreviations": "",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Employee",
+    "Artifact Type": "category",
+    "Category": "eMovies",
+    "Description": "erwin subject area Employee",
+    "Abbreviations": "",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Movie",
+    "Artifact Type": "category",
+    "Category": "eMovies",
+    "Description": "erwin subject area Movie",
+    "Abbreviations": "",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Employee",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Employee",
+    "Description": "EMPLOYEE is a person that works for the VIDEO STORE",
+    "Abbreviations": "EMP",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Movie",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Movie",
+    "Description": "A MOVIE is any video that can be rented” for the entity “MOVIE",
+    "Abbreviations": "",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Store",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Employee",
+    "Description": "A STORE is one of the MOVIE STORES where a customer can rent a movie",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Movie"
+   },
+   {
+    "Name": "Movie Rental Record",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Accounting",
+    "Description": "A MOVIE RENTAL RECORD is a record that  is kept on every MOVIE in the STORE  on who and when a MOVIE is rented",
+    "Abbreviations": "MO RENT REC",
+    "Secondary Categories": "eMovies >> Customer"
+   },
+   {
+    "Name": "Movie Copy",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Movie",
+    "Description": "A MOVIE COPY is a single copy of a MOVIE",
+    "Abbreviations": "",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Customer",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Customer",
+    "Description": "A CUSTOMER is a person or organization who has rented a movie within the past year.",
+    "Abbreviations": "CUST",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Customer Credit",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Customer",
+    "Description": "CUSTOMER CREDIT is the status of available credit for a CUSTOMER",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Movie Store",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Movie",
+    "Description": "",
+    "Abbreviations": "",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Payment",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Accounting",
+    "Description": "A PAYMENT is received when a customer rents a movie",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Customer"
+   },
+   {
+    "Name": "Employee First Name",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Employee",
+    "Description": "Employee’s name",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Employee Address",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Employee",
+    "Description": "First line of the employee’s address",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Employee Phone",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Employee",
+    "Description": "Employee’s home phone number",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Employee Address 2",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Employee",
+    "Description": "Second line street address of the employee",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Soc Sec Number",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Employee",
+    "Description": "Social Security Number",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Hire Date",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Employee",
+    "Description": "Employee’s date of hire at the video store",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Salary",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Employee",
+    "Description": "Annual salary paid to the employee",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Email",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Employee",
+    "Description": "email",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Employee Number",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Employee",
+    "Description": "A unique number that identifies the store in which the employee works",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Store Number",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Employee",
+    "Description": "A unique identifier of the video store",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Movie"
+   },
+   {
+    "Name": "Movie Title",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Movie",
+    "Description": "",
+    "Abbreviations": "",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Movie Director",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Movie",
+    "Description": "Last name of the movie’s director",
+    "Abbreviations": "",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Description",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Movie",
+    "Description": "A brief description of the movie’s plot or story line",
+    "Abbreviations": "",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Star 1 Name",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Movie",
+    "Description": "Last name of the leading star of the movie",
+    "Abbreviations": "",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Rating",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Movie",
+    "Description": "Rating associated with the movie",
+    "Abbreviations": "",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Star 2 Name",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Movie",
+    "Description": "Last name of the second leading star of the movie",
+    "Abbreviations": "",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Movie Number",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Movie",
+    "Description": "A unique number that identifies a movie",
+    "Abbreviations": "",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Genre",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Movie",
+    "Description": "The genre associated with the movie",
+    "Abbreviations": "",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Rental Rate",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Movie",
+    "Description": "Amount charged for the rental of a movie",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Movie Url",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Movie",
+    "Description": "The location on the internet where the movie clip is stored",
+    "Abbreviations": "",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Movie Clip",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Movie",
+    "Description": "Stored Movie clip",
+    "Abbreviations": "",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Store Manager",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Employee",
+    "Description": "The employee who manages the video store",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Movie"
+   },
+   {
+    "Name": "Store Address",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Employee",
+    "Description": "The first line of the street address of the store",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Movie"
+   },
+   {
+    "Name": "Store Phone",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Employee",
+    "Description": "The store’s phone number",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Movie"
+   },
+   {
+    "Name": "Store City",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Employee",
+    "Description": "The city associated with the store’s address",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Movie"
+   },
+   {
+    "Name": "Store State",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Employee",
+    "Description": "The state associated with the store’s address",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Movie"
+   },
+   {
+    "Name": "Store Zip Code",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Employee",
+    "Description": "The zip code associated with the store’s address",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Movie"
+   },
+   {
+    "Name": "Store Address 2",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Employee",
+    "Description": "The first line of the street address of the store",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Movie"
+   },
+   {
+    "Name": "Rental Date",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Accounting",
+    "Description": "The date on which the movie was rented",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Customer"
+   },
+   {
+    "Name": "Due Date",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Accounting",
+    "Description": "The date on which the  movie is due back to the store",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Customer"
+   },
+   {
+    "Name": "Rental Status",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Accounting",
+    "Description": "Rental status of the movie copy",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Customer"
+   },
+   {
+    "Name": "Overdue Charge",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Accounting",
+    "Description": "The amount owed for an overdue movie rental",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Customer"
+   },
+   {
+    "Name": "Rental Record Date",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Accounting",
+    "Description": "The date on which the rental transaction  is recorded",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Customer"
+   },
+   {
+    "Name": "Movie Copy Number",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Movie",
+    "Description": "A unique number  identifying the movie copy",
+    "Abbreviations": "mo co num",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Customer Number",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Customer",
+    "Description": "A unique number associated with Customer",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Payment Transaction Number",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Accounting",
+    "Description": "A unique number associated with the payment",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Customer"
+   },
+   {
+    "Name": "General Condition",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Movie",
+    "Description": "code identifying the general condition of the copy of the movie",
+    "Abbreviations": "",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Movie Format",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Movie",
+    "Description": "Defines the format of the movie copy (i.e VHS, DVD)",
+    "Abbreviations": "",
+    "Secondary Categories": ""
+   },
+   {
+    "Name": "Customer Address",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Customer",
+    "Description": "Street address of the customer",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Customer City",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Customer",
+    "Description": "City associated with Customer’s address",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Customer First Name",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Customer",
+    "Description": "First name of a Customer",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Customer Last Name",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Customer",
+    "Description": "Last name of a Customer",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Customer State",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Customer",
+    "Description": "The two-character state abbreviation associated with customer’s address",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Customer Zip Code",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Customer",
+    "Description": "zip-code associated with Customer’s address",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Credit Card",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Customer",
+    "Description": "A credit card number associated with Customer",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Credit Card Exp",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Customer",
+    "Description": "Expiration date on the customer’s credit card",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Status Code",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Customer",
+    "Description": "Payment status associated with a Customer",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Accounting"
+   },
+   {
+    "Name": "Payment Type",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Accounting",
+    "Description": "check, credit card, e-payment.",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Customer"
+   },
+   {
+    "Name": "Payment Amount",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Accounting",
+    "Description": "The amount paid to rent the movie",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Customer"
+   },
+   {
+    "Name": "Payment Date",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Accounting",
+    "Description": "The date on which the movie was rented",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Customer"
+   },
+   {
+    "Name": "Payment Status",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Accounting",
+    "Description": "The status of the payment",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Customer"
+   },
+   {
+    "Name": "Check Bank Number",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Accounting",
+    "Description": "The bank number associated with the check issued for payment",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Customer"
+   },
+   {
+    "Name": "Check Number",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Accounting",
+    "Description": "",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Customer"
+   },
+   {
+    "Name": "Epay Vendor Number",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Accounting",
+    "Description": "Defines the vendor associated with the customer’s electronic payment",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Customer"
+   },
+   {
+    "Name": "Epay Account Number",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Accounting",
+    "Description": "Defines the customer account associated with the  electronic payment",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Customer"
+   },
+   {
+    "Name": "Credit Card Number",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Accounting",
+    "Description": "The number of the customer credit card",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Customer"
+   },
+   {
+    "Name": "Credit Card Type",
+    "Artifact Type": "glossary_term",
+    "Category": "eMovies >> Accounting",
+    "Description": "",
+    "Abbreviations": "",
+    "Secondary Categories": "eMovies >> Customer"
+   }
+  ],
+  "extra_secondary_categories": [
+   {
+    "term": "Payment",
+    "secondary_category": "eMovies >> Employee"
+   },
+   {
+    "term": "Email",
+    "secondary_category": "eMovies >> Customer"
+   },
+   {
+    "term": "Rental Rate",
+    "secondary_category": "eMovies >> Customer"
+   },
+   {
+    "term": "Payment Transaction Number",
+    "secondary_category": "eMovies >> Employee"
+   },
+   {
+    "term": "Credit Card Exp",
+    "secondary_category": "eMovies >> Employee"
+   },
+   {
+    "term": "Payment Type",
+    "secondary_category": "eMovies >> Employee"
+   },
+   {
+    "term": "Payment Amount",
+    "secondary_category": "eMovies >> Employee"
+   },
+   {
+    "term": "Payment Date",
+    "secondary_category": "eMovies >> Employee"
+   },
+   {
+    "term": "Payment Status",
+    "secondary_category": "eMovies >> Employee"
+   },
+   {
+    "term": "Check Bank Number",
+    "secondary_category": "eMovies >> Employee"
+   },
+   {
+    "term": "Check Number",
+    "secondary_category": "eMovies >> Employee"
+   },
+   {
+    "term": "Epay Vendor Number",
+    "secondary_category": "eMovies >> Employee"
+   },
+   {
+    "term": "Epay Account Number",
+    "secondary_category": "eMovies >> Employee"
+   },
+   {
+    "term": "Credit Card Number",
+    "secondary_category": "eMovies >> Employee"
+   },
+   {
+    "term": "Credit Card Type",
+    "secondary_category": "eMovies >> Employee"
+   }
+  ],
+  "term_assignments": [
+   {
+    "schema": "emovies",
+    "table": "employee",
+    "column": "",
+    "asset_type": "table",
+    "term": "Employee"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie",
+    "column": "",
+    "asset_type": "table",
+    "term": "Movie"
+   },
+   {
+    "schema": "emovies",
+    "table": "store",
+    "column": "",
+    "asset_type": "table",
+    "term": "Store"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_rental_record",
+    "column": "",
+    "asset_type": "table",
+    "term": "Movie Rental Record"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_copy",
+    "column": "",
+    "asset_type": "table",
+    "term": "Movie Copy"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer",
+    "column": "",
+    "asset_type": "table",
+    "term": "Customer"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_credit",
+    "column": "",
+    "asset_type": "table",
+    "term": "Customer Credit"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_store",
+    "column": "",
+    "asset_type": "table",
+    "term": "Movie Store"
+   },
+   {
+    "schema": "emovies",
+    "table": "payment",
+    "column": "",
+    "asset_type": "table",
+    "term": "Payment"
+   },
+   {
+    "schema": "emovies",
+    "table": "employee",
+    "column": "employee_number",
+    "asset_type": "column",
+    "term": "Employee Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "employee",
+    "column": "supervisor",
+    "asset_type": "column",
+    "term": "Employee Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "employee",
+    "column": "employee_first_name",
+    "asset_type": "column",
+    "term": "Employee First Name"
+   },
+   {
+    "schema": "emovies",
+    "table": "employee",
+    "column": "employee_address",
+    "asset_type": "column",
+    "term": "Employee Address"
+   },
+   {
+    "schema": "emovies",
+    "table": "employee",
+    "column": "employee_phone",
+    "asset_type": "column",
+    "term": "Employee Phone"
+   },
+   {
+    "schema": "emovies",
+    "table": "employee",
+    "column": "employee_address_2",
+    "asset_type": "column",
+    "term": "Employee Address 2"
+   },
+   {
+    "schema": "emovies",
+    "table": "employee",
+    "column": "soc_sec_number",
+    "asset_type": "column",
+    "term": "Soc Sec Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "employee",
+    "column": "hire_date",
+    "asset_type": "column",
+    "term": "Hire Date"
+   },
+   {
+    "schema": "emovies",
+    "table": "employee",
+    "column": "salary",
+    "asset_type": "column",
+    "term": "Salary"
+   },
+   {
+    "schema": "emovies",
+    "table": "employee",
+    "column": "email",
+    "asset_type": "column",
+    "term": "Email"
+   },
+   {
+    "schema": "emovies",
+    "table": "employee",
+    "column": "store_number",
+    "asset_type": "column",
+    "term": "Store Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie",
+    "column": "movie_number",
+    "asset_type": "column",
+    "term": "Movie Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie",
+    "column": "movie_title",
+    "asset_type": "column",
+    "term": "Movie Title"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie",
+    "column": "movie_director",
+    "asset_type": "column",
+    "term": "Movie Director"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie",
+    "column": "description",
+    "asset_type": "column",
+    "term": "Description"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie",
+    "column": "star_1_name",
+    "asset_type": "column",
+    "term": "Star 1 Name"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie",
+    "column": "rating",
+    "asset_type": "column",
+    "term": "Rating"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie",
+    "column": "star_2_name",
+    "asset_type": "column",
+    "term": "Star 2 Name"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie",
+    "column": "genre",
+    "asset_type": "column",
+    "term": "Genre"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie",
+    "column": "rental_rate",
+    "asset_type": "column",
+    "term": "Rental Rate"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie",
+    "column": "movie_url",
+    "asset_type": "column",
+    "term": "Movie Url"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie",
+    "column": "movie_clip",
+    "asset_type": "column",
+    "term": "Movie Clip"
+   },
+   {
+    "schema": "emovies",
+    "table": "store",
+    "column": "store_number",
+    "asset_type": "column",
+    "term": "Store Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "store",
+    "column": "store_manager",
+    "asset_type": "column",
+    "term": "Store Manager"
+   },
+   {
+    "schema": "emovies",
+    "table": "store",
+    "column": "store_address",
+    "asset_type": "column",
+    "term": "Store Address"
+   },
+   {
+    "schema": "emovies",
+    "table": "store",
+    "column": "store_phone",
+    "asset_type": "column",
+    "term": "Store Phone"
+   },
+   {
+    "schema": "emovies",
+    "table": "store",
+    "column": "store_city",
+    "asset_type": "column",
+    "term": "Store City"
+   },
+   {
+    "schema": "emovies",
+    "table": "store",
+    "column": "store_state",
+    "asset_type": "column",
+    "term": "Store State"
+   },
+   {
+    "schema": "emovies",
+    "table": "store",
+    "column": "store_zip_code",
+    "asset_type": "column",
+    "term": "Store Zip Code"
+   },
+   {
+    "schema": "emovies",
+    "table": "store",
+    "column": "store_address_2",
+    "asset_type": "column",
+    "term": "Store Address 2"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_rental_record",
+    "column": "rental_record_date",
+    "asset_type": "column",
+    "term": "Rental Record Date"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_rental_record",
+    "column": "movie_copy_number",
+    "asset_type": "column",
+    "term": "Movie Copy Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_rental_record",
+    "column": "movie_number",
+    "asset_type": "column",
+    "term": "Movie Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_rental_record",
+    "column": "soc_sec_number",
+    "asset_type": "column",
+    "term": "Soc Sec Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_rental_record",
+    "column": "employee_phone",
+    "asset_type": "column",
+    "term": "Employee Phone"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_rental_record",
+    "column": "customer_number",
+    "asset_type": "column",
+    "term": "Customer Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_rental_record",
+    "column": "rental_date",
+    "asset_type": "column",
+    "term": "Rental Date"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_rental_record",
+    "column": "due_date",
+    "asset_type": "column",
+    "term": "Due Date"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_rental_record",
+    "column": "rental_status",
+    "asset_type": "column",
+    "term": "Rental Status"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_rental_record",
+    "column": "overdue_charge",
+    "asset_type": "column",
+    "term": "Overdue Charge"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_rental_record",
+    "column": "rental_rate",
+    "asset_type": "column",
+    "term": "Rental Rate"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_rental_record",
+    "column": "payment_transaction_number",
+    "asset_type": "column",
+    "term": "Payment Transaction Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_copy",
+    "column": "movie_copy_number",
+    "asset_type": "column",
+    "term": "Movie Copy Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_copy",
+    "column": "movie_number",
+    "asset_type": "column",
+    "term": "Movie Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_copy",
+    "column": "general_condition",
+    "asset_type": "column",
+    "term": "General Condition"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_copy",
+    "column": "movie_format",
+    "asset_type": "column",
+    "term": "Movie Format"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer",
+    "column": "customer_number",
+    "asset_type": "column",
+    "term": "Customer Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer",
+    "column": "customer_address",
+    "asset_type": "column",
+    "term": "Customer Address"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer",
+    "column": "customer_city",
+    "asset_type": "column",
+    "term": "Customer City"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer",
+    "column": "customer_first_name",
+    "asset_type": "column",
+    "term": "Customer First Name"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer",
+    "column": "customer_last_name",
+    "asset_type": "column",
+    "term": "Customer Last Name"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer",
+    "column": "customer_state",
+    "asset_type": "column",
+    "term": "Customer State"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer",
+    "column": "customer_zip_code",
+    "asset_type": "column",
+    "term": "Customer Zip Code"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer",
+    "column": "email",
+    "asset_type": "column",
+    "term": "Email"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_credit",
+    "column": "customer_number",
+    "asset_type": "column",
+    "term": "Customer Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_credit",
+    "column": "credit_card",
+    "asset_type": "column",
+    "term": "Credit Card"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_credit",
+    "column": "credit_card_exp",
+    "asset_type": "column",
+    "term": "Credit Card Exp"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_credit",
+    "column": "status_code",
+    "asset_type": "column",
+    "term": "Status Code"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_store",
+    "column": "movie_number",
+    "asset_type": "column",
+    "term": "Movie Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_store",
+    "column": "store_number",
+    "asset_type": "column",
+    "term": "Store Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "payment",
+    "column": "payment_transaction_number",
+    "asset_type": "column",
+    "term": "Payment Transaction Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "payment",
+    "column": "payment_type",
+    "asset_type": "column",
+    "term": "Payment Type"
+   },
+   {
+    "schema": "emovies",
+    "table": "payment",
+    "column": "customer_number",
+    "asset_type": "column",
+    "term": "Customer Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "payment",
+    "column": "customer_no",
+    "asset_type": "column",
+    "term": "Customer Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "payment",
+    "column": "payment_amount",
+    "asset_type": "column",
+    "term": "Payment Amount"
+   },
+   {
+    "schema": "emovies",
+    "table": "payment",
+    "column": "payment_date",
+    "asset_type": "column",
+    "term": "Payment Date"
+   },
+   {
+    "schema": "emovies",
+    "table": "payment",
+    "column": "payment_status",
+    "asset_type": "column",
+    "term": "Payment Status"
+   },
+   {
+    "schema": "emovies",
+    "table": "payment",
+    "column": "employee_number",
+    "asset_type": "column",
+    "term": "Employee Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "payment",
+    "column": "check_bank_number",
+    "asset_type": "column",
+    "term": "Check Bank Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "payment",
+    "column": "check_number",
+    "asset_type": "column",
+    "term": "Check Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "payment",
+    "column": "epay_vendor_number",
+    "asset_type": "column",
+    "term": "Epay Vendor Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "payment",
+    "column": "epay_account_number",
+    "asset_type": "column",
+    "term": "Epay Account Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "payment",
+    "column": "credit_card_number",
+    "asset_type": "column",
+    "term": "Credit Card Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "payment",
+    "column": "credit_card_exp",
+    "asset_type": "column",
+    "term": "Credit Card Exp"
+   },
+   {
+    "schema": "emovies",
+    "table": "payment",
+    "column": "credit_card_type",
+    "asset_type": "column",
+    "term": "Credit Card Type"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_invoice",
+    "column": "credit_card",
+    "asset_type": "view column",
+    "term": "Credit Card"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_invoice",
+    "column": "credit_card_exp",
+    "asset_type": "view column",
+    "term": "Credit Card Exp"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_invoice",
+    "column": "status_code",
+    "asset_type": "view column",
+    "term": "Status Code"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_invoice",
+    "column": "customer_number",
+    "asset_type": "view column",
+    "term": "Customer Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_invoice",
+    "column": "customer_address",
+    "asset_type": "view column",
+    "term": "Customer Address"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_invoice",
+    "column": "email",
+    "asset_type": "view column",
+    "term": "Email"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_invoice",
+    "column": "customer_city",
+    "asset_type": "view column",
+    "term": "Customer City"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_invoice",
+    "column": "customer_first_name",
+    "asset_type": "view column",
+    "term": "Customer First Name"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_invoice",
+    "column": "customer_last_name",
+    "asset_type": "view column",
+    "term": "Customer Last Name"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_invoice",
+    "column": "customer_state",
+    "asset_type": "view column",
+    "term": "Customer State"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_invoice",
+    "column": "customer_zip_code",
+    "asset_type": "view column",
+    "term": "Customer Zip Code"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_invoice",
+    "column": "rental_record_date",
+    "asset_type": "view column",
+    "term": "Rental Record Date"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_invoice",
+    "column": "movie_copy_number",
+    "asset_type": "view column",
+    "term": "Movie Copy Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_invoice",
+    "column": "movie_number",
+    "asset_type": "view column",
+    "term": "Movie Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_invoice",
+    "column": "rental_date",
+    "asset_type": "view column",
+    "term": "Rental Date"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_invoice",
+    "column": "due_date",
+    "asset_type": "view column",
+    "term": "Due Date"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_invoice",
+    "column": "rental_status",
+    "asset_type": "view column",
+    "term": "Rental Status"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_invoice",
+    "column": "overdue_charge",
+    "asset_type": "view column",
+    "term": "Overdue Charge"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_invoice",
+    "column": "rental_rate",
+    "asset_type": "view column",
+    "term": "Rental Rate"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_invoice",
+    "column": "movie_title",
+    "asset_type": "view column",
+    "term": "Movie Title"
+   },
+   {
+    "schema": "emovies",
+    "table": "overdue_notice",
+    "column": "credit_card",
+    "asset_type": "view column",
+    "term": "Credit Card"
+   },
+   {
+    "schema": "emovies",
+    "table": "overdue_notice",
+    "column": "credit_card_exp",
+    "asset_type": "view column",
+    "term": "Credit Card Exp"
+   },
+   {
+    "schema": "emovies",
+    "table": "overdue_notice",
+    "column": "status_code",
+    "asset_type": "view column",
+    "term": "Status Code"
+   },
+   {
+    "schema": "emovies",
+    "table": "overdue_notice",
+    "column": "customer_number",
+    "asset_type": "view column",
+    "term": "Customer Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "overdue_notice",
+    "column": "customer_address",
+    "asset_type": "view column",
+    "term": "Customer Address"
+   },
+   {
+    "schema": "emovies",
+    "table": "overdue_notice",
+    "column": "email",
+    "asset_type": "view column",
+    "term": "Email"
+   },
+   {
+    "schema": "emovies",
+    "table": "overdue_notice",
+    "column": "customer_city",
+    "asset_type": "view column",
+    "term": "Customer City"
+   },
+   {
+    "schema": "emovies",
+    "table": "overdue_notice",
+    "column": "customer_first_name",
+    "asset_type": "view column",
+    "term": "Customer First Name"
+   },
+   {
+    "schema": "emovies",
+    "table": "overdue_notice",
+    "column": "customer_last_name",
+    "asset_type": "view column",
+    "term": "Customer Last Name"
+   },
+   {
+    "schema": "emovies",
+    "table": "overdue_notice",
+    "column": "customer_state",
+    "asset_type": "view column",
+    "term": "Customer State"
+   },
+   {
+    "schema": "emovies",
+    "table": "overdue_notice",
+    "column": "customer_zip_code",
+    "asset_type": "view column",
+    "term": "Customer Zip Code"
+   },
+   {
+    "schema": "emovies",
+    "table": "overdue_notice",
+    "column": "rental_record_date",
+    "asset_type": "view column",
+    "term": "Rental Record Date"
+   },
+   {
+    "schema": "emovies",
+    "table": "overdue_notice",
+    "column": "movie_copy_number",
+    "asset_type": "view column",
+    "term": "Movie Copy Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "overdue_notice",
+    "column": "movie_number",
+    "asset_type": "view column",
+    "term": "Movie Number"
+   },
+   {
+    "schema": "emovies",
+    "table": "overdue_notice",
+    "column": "rental_date",
+    "asset_type": "view column",
+    "term": "Rental Date"
+   },
+   {
+    "schema": "emovies",
+    "table": "overdue_notice",
+    "column": "due_date",
+    "asset_type": "view column",
+    "term": "Due Date"
+   },
+   {
+    "schema": "emovies",
+    "table": "overdue_notice",
+    "column": "rental_status",
+    "asset_type": "view column",
+    "term": "Rental Status"
+   },
+   {
+    "schema": "emovies",
+    "table": "overdue_notice",
+    "column": "overdue_charge",
+    "asset_type": "view column",
+    "term": "Overdue Charge"
+   },
+   {
+    "schema": "emovies",
+    "table": "overdue_notice",
+    "column": "rental_rate",
+    "asset_type": "view column",
+    "term": "Rental Rate"
+   }
+  ],
+  "classification_suggestions": [
+   {
+    "Name": "Employee First Name",
+    "Classifications": "Personally Identifiable Information",
+    "confidence": "high",
+    "erwin_domains": "first name",
+    "reason": "name matches personally identifiable information patterns",
+    "definition": "Employee’s name",
+    "columns": "employee.employee_first_name"
+   },
+   {
+    "Name": "Employee Address",
+    "Classifications": "Personally Identifiable Information",
+    "confidence": "high",
+    "erwin_domains": "address",
+    "reason": "name matches personally identifiable information patterns",
+    "definition": "First line of the employee’s address",
+    "columns": "employee.employee_address"
+   },
+   {
+    "Name": "Employee Phone",
+    "Classifications": "Personally Identifiable Information",
+    "confidence": "high",
+    "erwin_domains": "phone",
+    "reason": "name matches personally identifiable information patterns",
+    "definition": "Employee’s home phone number",
+    "columns": "employee.employee_phone; movie_rental_record.employee_phone"
+   },
+   {
+    "Name": "Employee Address 2",
+    "Classifications": "Personally Identifiable Information",
+    "confidence": "high",
+    "erwin_domains": "address 2",
+    "reason": "name matches personally identifiable information patterns",
+    "definition": "Second line street address of the employee",
+    "columns": "employee.employee_address_2"
+   },
+   {
+    "Name": "Soc Sec Number",
+    "Classifications": "Sensitive Personal Information",
+    "confidence": "high",
+    "erwin_domains": "",
+    "reason": "name matches sensitive personal information patterns",
+    "definition": "Social Security Number",
+    "columns": "employee.soc_sec_number; movie_rental_record.soc_sec_number"
+   },
+   {
+    "Name": "Hire Date",
+    "Classifications": "Personal Information",
+    "confidence": "high",
+    "erwin_domains": "",
+    "reason": "name matches personal information patterns",
+    "definition": "Employee’s date of hire at the video store",
+    "columns": "employee.hire_date"
+   },
+   {
+    "Name": "Salary",
+    "Classifications": "Sensitive Personal Information",
+    "confidence": "high",
+    "erwin_domains": "",
+    "reason": "name matches sensitive personal information patterns",
+    "definition": "Annual salary paid to the employee",
+    "columns": "employee.salary"
+   },
+   {
+    "Name": "Email",
+    "Classifications": "Personally Identifiable Information",
+    "confidence": "high",
+    "erwin_domains": "",
+    "reason": "name matches personally identifiable information patterns",
+    "definition": "email",
+    "columns": "employee.email; customer.email; customer_invoice.email; overdue_notice.email"
+   },
+   {
+    "Name": "Employee Number",
+    "Classifications": "Personal Information",
+    "confidence": "high",
+    "erwin_domains": "",
+    "reason": "name matches personal information patterns",
+    "definition": "A unique number that identifies the store in which the employee works",
+    "columns": "employee.employee_number; employee.supervisor; payment.employee_number"
+   },
+   {
+    "Name": "Star 1 Name",
+    "Classifications": "",
+    "confidence": "review",
+    "erwin_domains": "first name",
+    "reason": "looks like a public credit (e.g. actor, director), not personal data",
+    "definition": "Last name of the leading star of the movie",
+    "columns": "movie.star_1_name"
+   },
+   {
+    "Name": "Star 2 Name",
+    "Classifications": "",
+    "confidence": "review",
+    "erwin_domains": "first name",
+    "reason": "looks like a public credit (e.g. actor, director), not personal data",
+    "definition": "Last name of the second leading star of the movie",
+    "columns": "movie.star_2_name"
+   },
+   {
+    "Name": "Store Address",
+    "Classifications": "",
+    "confidence": "review",
+    "erwin_domains": "address",
+    "reason": "looks like data about an organisation, not a person",
+    "definition": "The first line of the street address of the store",
+    "columns": "store.store_address"
+   },
+   {
+    "Name": "Store Phone",
+    "Classifications": "",
+    "confidence": "review",
+    "erwin_domains": "phone",
+    "reason": "looks like data about an organisation, not a person",
+    "definition": "The store’s phone number",
+    "columns": "store.store_phone"
+   },
+   {
+    "Name": "Store City",
+    "Classifications": "",
+    "confidence": "review",
+    "erwin_domains": "city",
+    "reason": "looks like data about an organisation, not a person",
+    "definition": "The city associated with the store’s address",
+    "columns": "store.store_city"
+   },
+   {
+    "Name": "Store State",
+    "Classifications": "",
+    "confidence": "review",
+    "erwin_domains": "state",
+    "reason": "looks like data about an organisation, not a person",
+    "definition": "The state associated with the store’s address",
+    "columns": "store.store_state"
+   },
+   {
+    "Name": "Store Zip Code",
+    "Classifications": "",
+    "confidence": "review",
+    "erwin_domains": "zip code",
+    "reason": "looks like data about an organisation, not a person",
+    "definition": "The zip code associated with the store’s address",
+    "columns": "store.store_zip_code"
+   },
+   {
+    "Name": "Store Address 2",
+    "Classifications": "",
+    "confidence": "review",
+    "erwin_domains": "address 2",
+    "reason": "looks like data about an organisation, not a person",
+    "definition": "The first line of the street address of the store",
+    "columns": "store.store_address_2"
+   },
+   {
+    "Name": "Customer Number",
+    "Classifications": "Personal Information",
+    "confidence": "high",
+    "erwin_domains": "",
+    "reason": "name matches personal information patterns",
+    "definition": "A unique number associated with Customer",
+    "columns": "movie_rental_record.customer_number; customer.customer_number; customer_credit.customer_number; payment.customer_number; payment.customer_no; customer_invoice.customer_number; overdue_notice.customer_number"
+   },
+   {
+    "Name": "Customer Address",
+    "Classifications": "Personally Identifiable Information",
+    "confidence": "high",
+    "erwin_domains": "address",
+    "reason": "name matches personally identifiable information patterns",
+    "definition": "Street address of the customer",
+    "columns": "customer.customer_address; customer_invoice.customer_address; overdue_notice.customer_address"
+   },
+   {
+    "Name": "Customer City",
+    "Classifications": "Personal Information",
+    "confidence": "high",
+    "erwin_domains": "city",
+    "reason": "name matches personal information patterns",
+    "definition": "City associated with Customer’s address",
+    "columns": "customer.customer_city; customer_invoice.customer_city; overdue_notice.customer_city"
+   },
+   {
+    "Name": "Customer First Name",
+    "Classifications": "Personally Identifiable Information",
+    "confidence": "high",
+    "erwin_domains": "first name",
+    "reason": "name matches personally identifiable information patterns",
+    "definition": "First name of a Customer",
+    "columns": "customer.customer_first_name; customer_invoice.customer_first_name; overdue_notice.customer_first_name"
+   },
+   {
+    "Name": "Customer Last Name",
+    "Classifications": "Personally Identifiable Information",
+    "confidence": "high",
+    "erwin_domains": "last name",
+    "reason": "name matches personally identifiable information patterns",
+    "definition": "Last name of a Customer",
+    "columns": "customer.customer_last_name; customer_invoice.customer_last_name; overdue_notice.customer_last_name"
+   },
+   {
+    "Name": "Customer State",
+    "Classifications": "Personal Information",
+    "confidence": "high",
+    "erwin_domains": "state",
+    "reason": "name matches personal information patterns",
+    "definition": "The two-character state abbreviation associated with customer’s address",
+    "columns": "customer.customer_state; customer_invoice.customer_state; overdue_notice.customer_state"
+   },
+   {
+    "Name": "Customer Zip Code",
+    "Classifications": "Personal Information",
+    "confidence": "review",
+    "erwin_domains": "zip code",
+    "reason": "name matches personal information patterns; but the name suggests a code or category rather than the value itself",
+    "definition": "zip-code associated with Customer’s address",
+    "columns": "customer.customer_zip_code; customer_invoice.customer_zip_code; overdue_notice.customer_zip_code"
+   },
+   {
+    "Name": "Credit Card",
+    "Classifications": "Sensitive Personal Information",
+    "confidence": "high",
+    "erwin_domains": "",
+    "reason": "name matches sensitive personal information patterns",
+    "definition": "A credit card number associated with Customer",
+    "columns": "customer_credit.credit_card; customer_invoice.credit_card; overdue_notice.credit_card"
+   },
+   {
+    "Name": "Credit Card Exp",
+    "Classifications": "Sensitive Personal Information",
+    "confidence": "high",
+    "erwin_domains": "",
+    "reason": "name matches sensitive personal information patterns",
+    "definition": "Expiration date on the customer’s credit card",
+    "columns": "customer_credit.credit_card_exp; payment.credit_card_exp; customer_invoice.credit_card_exp; overdue_notice.credit_card_exp"
+   },
+   {
+    "Name": "Check Bank Number",
+    "Classifications": "Sensitive Personal Information",
+    "confidence": "high",
+    "erwin_domains": "",
+    "reason": "name matches sensitive personal information patterns",
+    "definition": "The bank number associated with the check issued for payment",
+    "columns": "payment.check_bank_number"
+   },
+   {
+    "Name": "Epay Account Number",
+    "Classifications": "Sensitive Personal Information",
+    "confidence": "high",
+    "erwin_domains": "",
+    "reason": "name matches sensitive personal information patterns",
+    "definition": "Defines the customer account associated with the  electronic payment",
+    "columns": "payment.epay_account_number"
+   },
+   {
+    "Name": "Credit Card Number",
+    "Classifications": "Sensitive Personal Information",
+    "confidence": "high",
+    "erwin_domains": "",
+    "reason": "name matches sensitive personal information patterns",
+    "definition": "The number of the customer credit card",
+    "columns": "payment.credit_card_number"
+   },
+   {
+    "Name": "Credit Card Type",
+    "Classifications": "Sensitive Personal Information",
+    "confidence": "review",
+    "erwin_domains": "",
+    "reason": "name matches sensitive personal information patterns; but the name suggests a code or category rather than the value itself",
+    "definition": "",
+    "columns": "payment.credit_card_type"
+   }
+  ],
+  "custom_properties": [
+   {
+    "schema": "emovies",
+    "table": "movie",
+    "column": "",
+    "property": "Color",
+    "value": "red"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie",
+    "column": "",
+    "property": "Create Date",
+    "value": "2007-12-31"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie",
+    "column": "",
+    "property": "Data Steward",
+    "value": "Tom"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_rental_record",
+    "column": "",
+    "property": "Color",
+    "value": "red"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_rental_record",
+    "column": "",
+    "property": "Create Date",
+    "value": "2007-12-31"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_rental_record",
+    "column": "",
+    "property": "Data Steward",
+    "value": "Karen"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_copy",
+    "column": "",
+    "property": "Color",
+    "value": "red"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_copy",
+    "column": "",
+    "property": "Create Date",
+    "value": "2007-12-31"
+   },
+   {
+    "schema": "emovies",
+    "table": "movie_copy",
+    "column": "",
+    "property": "Data Steward",
+    "value": "John"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer",
+    "column": "",
+    "property": "Color",
+    "value": "red"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer",
+    "column": "",
+    "property": "Create Date",
+    "value": "2007-12-31"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer",
+    "column": "",
+    "property": "Data Steward",
+    "value": "Tom"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_credit",
+    "column": "",
+    "property": "Color",
+    "value": "red"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_credit",
+    "column": "",
+    "property": "Create Date",
+    "value": "2007-12-31"
+   },
+   {
+    "schema": "emovies",
+    "table": "customer_credit",
+    "column": "",
+    "property": "Data Steward",
+    "value": "Tom"
+   },
+   {
+    "schema": "emovies",
+    "table": "payment",
+    "column": "",
+    "property": "Color",
+    "value": "red"
+   },
+   {
+    "schema": "emovies",
+    "table": "payment",
+    "column": "",
+    "property": "Create Date",
+    "value": "2007-12-31"
+   },
+   {
+    "schema": "emovies",
+    "table": "payment",
+    "column": "",
+    "property": "Data Steward",
+    "value": "Tom"
+   }
+  ],
+  "reference_data": {
+   "movie_genre": [
+    {
+     "code": "AA",
+     "value": "Action Adventure"
+    },
+    {
+     "code": "AN",
+     "value": "Animation"
+    },
+    {
+     "code": "CO",
+     "value": "Comedy"
+    },
+    {
+     "code": "DO",
+     "value": "Documentary"
+    },
+    {
+     "code": "DR",
+     "value": "Drama"
+    },
+    {
+     "code": "FA",
+     "value": "Family"
+    },
+    {
+     "code": "CL",
+     "value": "Hollywood Classic"
+    },
+    {
+     "code": "HO",
+     "value": "Horror"
+    },
+    {
+     "code": "MY",
+     "value": "Mystery, Suspense, Thriller"
+    },
+    {
+     "code": "SF",
+     "value": "Science Fiction, Fantasy"
+    },
+    {
+     "code": "WS",
+     "value": "Western, Cowboy"
+    }
+   ]
+  },
+  "reference_data_usage": [
+   {
+    "reference_data_file": "reference_data/movie_genre.csv",
+    "schema": "emovies",
+    "table": "movie",
+    "column": "genre"
+   }
+  ]
+ },
+ "parser_notes": [
+  "glossary: 15 additional secondary categories (beyond one per term) are in extra_secondary_categories.csv; add them after the import",
+  "glossary: \"Email\" has different definitions in attribute EMPLOYEE.email and attribute CUSTOMER.email; kept the first"
+ ]
+}

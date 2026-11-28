@@ -1,0 +1,67 @@
+Name,Artifact Type,Category,Description,Abbreviations,Secondary Categories
+Employee,glossary_term,eMovies >> Employee,EMPLOYEE is a person that works for the VIDEO STORE,EMP,eMovies >> Accounting
+Movie,glossary_term,eMovies >> Movie,A MOVIE is any video that can be rented” for the entity “MOVIE,,
+Store,glossary_term,eMovies >> Employee,A STORE is one of the MOVIE STORES where a customer can rent a movie,,eMovies >> Movie
+Movie Rental Record,glossary_term,eMovies >> Accounting,A MOVIE RENTAL RECORD is a record that  is kept on every MOVIE in the STORE  on who and when a MOVIE is rented,MO RENT REC,eMovies >> Customer
+Movie Copy,glossary_term,eMovies >> Movie,A MOVIE COPY is a single copy of a MOVIE,,
+Customer,glossary_term,eMovies >> Customer,A CUSTOMER is a person or organization who has rented a movie within the past year.,CUST,eMovies >> Accounting
+Customer Credit,glossary_term,eMovies >> Customer,CUSTOMER CREDIT is the status of available credit for a CUSTOMER,,eMovies >> Accounting
+Movie Store,glossary_term,eMovies >> Movie,,,
+Payment,glossary_term,eMovies >> Accounting,A PAYMENT is received when a customer rents a movie,,eMovies >> Customer
+Employee First Name,glossary_term,eMovies >> Employee,Employee’s name,,eMovies >> Accounting
+Employee Address,glossary_term,eMovies >> Employee,First line of the employee’s address,,eMovies >> Accounting
+Employee Phone,glossary_term,eMovies >> Employee,Employee’s home phone number,,eMovies >> Accounting
+Employee Address 2,glossary_term,eMovies >> Employee,Second line street address of the employee,,eMovies >> Accounting
+Soc Sec Number,glossary_term,eMovies >> Employee,Social Security Number,,eMovies >> Accounting
+Hire Date,glossary_term,eMovies >> Employee,Employee’s date of hire at the video store,,eMovies >> Accounting
+Salary,glossary_term,eMovies >> Employee,Annual salary paid to the employee,,eMovies >> Accounting
+Email,glossary_term,eMovies >> Employee,email,,eMovies >> Accounting
+Employee Number,glossary_term,eMovies >> Employee,A unique number that identifies the store in which the employee works,,eMovies >> Accounting
+Store Number,glossary_term,eMovies >> Employee,A unique identifier of the video store,,eMovies >> Movie
+Movie Title,glossary_term,eMovies >> Movie,,,
+Movie Director,glossary_term,eMovies >> Movie,Last name of the movie’s director,,
+Description,glossary_term,eMovies >> Movie,A brief description of the movie’s plot or story line,,
+Star 1 Name,glossary_term,eMovies >> Movie,Last name of the leading star of the movie,,
+Rating,glossary_term,eMovies >> Movie,Rating associated with the movie,,
+Star 2 Name,glossary_term,eMovies >> Movie,Last name of the second leading star of the movie,,
+Movie Number,glossary_term,eMovies >> Movie,A unique number that identifies a movie,,
+Genre,glossary_term,eMovies >> Movie,The genre associated with the movie,,
+Rental Rate,glossary_term,eMovies >> Movie,Amount charged for the rental of a movie,,eMovies >> Accounting
+Movie Url,glossary_term,eMovies >> Movie,The location on the internet where the movie clip is stored,,
+Movie Clip,glossary_term,eMovies >> Movie,Stored Movie clip,,
+Store Manager,glossary_term,eMovies >> Employee,The employee who manages the video store,,eMovies >> Movie
+Store Address,glossary_term,eMovies >> Employee,The first line of the street address of the store,,eMovies >> Movie
+Store Phone,glossary_term,eMovies >> Employee,The store’s phone number,,eMovies >> Movie
+Store City,glossary_term,eMovies >> Employee,The city associated with the store’s address,,eMovies >> Movie
+Store State,glossary_term,eMovies >> Employee,The state associated with the store’s address,,eMovies >> Movie
+Store Zip Code,glossary_term,eMovies >> Employee,The zip code associated with the store’s address,,eMovies >> Movie
+Store Address 2,glossary_term,eMovies >> Employee,The first line of the street address of the store,,eMovies >> Movie
+Rental Date,glossary_term,eMovies >> Accounting,The date on which the movie was rented,,eMovies >> Customer
+Due Date,glossary_term,eMovies >> Accounting,The date on which the  movie is due back to the store,,eMovies >> Customer
+Rental Status,glossary_term,eMovies >> Accounting,Rental status of the movie copy,,eMovies >> Customer
+Overdue Charge,glossary_term,eMovies >> Accounting,The amount owed for an overdue movie rental,,eMovies >> Customer
+Rental Record Date,glossary_term,eMovies >> Accounting,The date on which the rental transaction  is recorded,,eMovies >> Customer
+Movie Copy Number,glossary_term,eMovies >> Movie,A unique number  identifying the movie copy,mo co num,
+Customer Number,glossary_term,eMovies >> Customer,A unique number associated with Customer,,eMovies >> Accounting
+Payment Transaction Number,glossary_term,eMovies >> Accounting,A unique number associated with the payment,,eMovies >> Customer
+General Condition,glossary_term,eMovies >> Movie,code identifying the general condition of the copy of the movie,,
+Movie Format,glossary_term,eMovies >> Movie,"Defines the format of the movie copy (i.e VHS, DVD)",,
+Customer Address,glossary_term,eMovies >> Customer,Street address of the customer,,eMovies >> Accounting
+Customer City,glossary_term,eMovies >> Customer,City associated with Customer’s address,,eMovies >> Accounting
+Customer First Name,glossary_term,eMovies >> Customer,First name of a Customer,,eMovies >> Accounting
+Customer Last Name,glossary_term,eMovies >> Customer,Last name of a Customer,,eMovies >> Accounting
+Customer State,glossary_term,eMovies >> Customer,The two-character state abbreviation associated with customer’s address,,eMovies >> Accounting
+Customer Zip Code,glossary_term,eMovies >> Customer,zip-code associated with Customer’s address,,eMovies >> Accounting
+Credit Card,glossary_term,eMovies >> Customer,A credit card number associated with Customer,,eMovies >> Accounting
+Credit Card Exp,glossary_term,eMovies >> Customer,Expiration date on the customer’s credit card,,eMovies >> Accounting
+Status Code,glossary_term,eMovies >> Customer,Payment status associated with a Customer,,eMovies >> Accounting
+Payment Type,glossary_term,eMovies >> Accounting,"check, credit card, e-payment.",,eMovies >> Customer
+Payment Amount,glossary_term,eMovies >> Accounting,The amount paid to rent the movie,,eMovies >> Customer
+Payment Date,glossary_term,eMovies >> Accounting,The date on which the movie was rented,,eMovies >> Customer
+Payment Status,glossary_term,eMovies >> Accounting,The status of the payment,,eMovies >> Customer
+Check Bank Number,glossary_term,eMovies >> Accounting,The bank number associated with the check issued for payment,,eMovies >> Customer
+Check Number,glossary_term,eMovies >> Accounting,,,eMovies >> Customer
+Epay Vendor Number,glossary_term,eMovies >> Accounting,Defines the vendor associated with the customer’s electronic payment,,eMovies >> Customer
+Epay Account Number,glossary_term,eMovies >> Accounting,Defines the customer account associated with the  electronic payment,,eMovies >> Customer
+Credit Card Number,glossary_term,eMovies >> Accounting,The number of the customer credit card,,eMovies >> Customer
+Credit Card Type,glossary_term,eMovies >> Accounting,,,eMovies >> Customer
