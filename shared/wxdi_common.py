@@ -220,17 +220,24 @@ def categories_under(api, root):
 
 
 def published_terms(api, category_ids):
-    """{name: {'global_id', 'artifact_id', 'version_id'}} for published terms in these categories."""
-    rows = search(api, {'size': 2000, '_source': ['metadata.name', 'entity.artifacts', 'categories'],
-                        'query': {'bool': {'must': [{'term': {'metadata.artifact_type': 'glossary_term'}},
-                                                    {'terms': {'categories.primary_category_id': list(category_ids)}}]}}})
-    out = {}
-    for r in rows:
-        a = r['entity']['artifacts']
-        if r['metadata']['name'] in out:
-            raise SystemExit(f'Two published terms named "{r["metadata"]["name"]}" in these categories')
-        out[r['metadata']['name']] = {'global_id': a['global_id'], 'artifact_id': a['artifact_id']}
-    return out
+    """{name: {'global_id', 'artifact_id', 'version_id'}} for published terms whose primary category is one of
+    these. Read from the glossary API, not global search: search can lag far behind (on one new SaaS account it
+    showed none of 66 published terms after 15 minutes, while it did show their categories)."""
+    ids, out, offset = set(category_ids), {}, 0
+    while True:
+        d = api.get(f'/v3/glossary_terms?limit=200&offset={offset}&status=PUBLISHED')
+        rows = d.get('resources', [])
+        for r in rows:
+            md, e = r['metadata'], r['entity']
+            if md.get('state') != 'PUBLISHED' or e.get('parent_category_id') not in ids:
+                continue
+            if md['name'] in out:
+                raise SystemExit(f'Two published terms named "{md["name"]}" in these categories')
+            out[md['name']] = {'global_id': md['global_id'], 'artifact_id': md['artifact_id'],
+                               'version_id': md['version_id']}
+        offset += len(rows)
+        if not rows or offset >= d.get('count', 0):
+            return out
 
 
 def published_version(api, term):

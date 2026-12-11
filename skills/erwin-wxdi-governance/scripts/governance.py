@@ -131,7 +131,7 @@ def cmd_glossary(api, a):
         return 'pending'  # the categories must be published before terms can be filed under them
     if new_terms:
         import_rows(api, m, 'glossary_term', new_terms)
-        return 'pending'
+        return 'pending terms'
     added = 0
     for r in m.extra_secondary:
         t, cat_id = terms.get(r['term']), cats.get(r['secondary_category'])
@@ -443,6 +443,23 @@ def cmd_status(api, a):
         print(f'{kind}: {len(assets)} {m.schema} tables and views, {nterm} term assignments, {ncls} column classifications')
 
 
+def wait_for_terms(api, m, timeout=300):
+    """After the terms' Publish task is completed (the service answers 202 and publishes in the background),
+    wait until every term reads back as published. Going round again too early re-imports the terms and
+    leaves another Publish task, so each term would be published several times."""
+    deadline = time.time() + timeout
+    while True:
+        cats = categories_under(api, m.root)
+        missing = [r['Name'] for r in m.terms if r['Name'] not in published_terms(api, cats.values())]
+        if not missing:
+            return
+        if time.time() > deadline:
+            sys.exit(f'{len(missing)} terms still not published {timeout}s after their Publish task was '
+                     f'completed (e.g. {missing[:5]}); check the task in the wxdi inbox, then run again')
+        print(f'  waiting for {len(missing)} terms to show as published')
+        time.sleep(10)
+
+
 def cmd_run_all(api, a):
     m = load_model(a)
     print('== check')
@@ -460,7 +477,10 @@ def cmd_run_all(api, a):
         if left:
             print('Stopped: the publish tasks above wait for the user. When they agree, run again with --approve.')
             sys.exit(3)
-        time.sleep(10)  # newly published artifacts take a moment to show in search
+        if state == 'pending terms':
+            wait_for_terms(api, m)
+        else:
+            time.sleep(10)  # newly published artifacts take a moment to show
     else:
         sys.exit('the glossary is still not complete after several rounds; check the import messages above')
     print('== publish')
